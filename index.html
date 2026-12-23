@@ -12,5 +12,22 @@ const menus=[
 const topics=['Matter','Air','Water and Solution','Earthâs Processes & Resources'];
 const home=document.getElementById('home'),detail=document.getElementById('detail');
 menus.forEach((m,i)=>{const b=document.createElement('button');b.className='tile';b.style.setProperty('--c',m.c);b.innerHTML=`<span class="orb">${m.i}</span><strong>${m.n}</strong><small>${m.s}</small>`;b.onclick=()=>location.hash='menu-'+i;document.getElementById(i<6?'resources':'performance').append(b)});
-function render(){const match=location.hash.match(/^#menu-([0-7])$/);if(!match){home.hidden=false;detail.hidden=true;return}const m=menus[Number(match[1])];home.hidden=true;detail.hidden=false;detail.style.setProperty('--c',m.c);detail.innerHTML=`<a class="back" href="#">â Back to Teacher Hub</a><div class="section"><div style="font-size:40px">${m.i}</div><h2>${m.n.toUpperCase()}</h2><small>Form 1 â¢ Academic Session 2027</small></div>`;if(m.docs){m.docs.forEach(([name,sub,id,type])=>{const view=type==='doc'?`https://docs.google.com/document/d/${id}/edit`:`https://drive.google.com/file/d/${id}/view`;const download=type==='doc'?`https://docs.google.com/document/d/${id}/export?format=pdf`:`https://drive.google.com/uc?export=download&id=${id}`;detail.insertAdjacentHTML('beforeend',`<article class="doc"><h3>ð ${name}</h3><p>${sub}</p><div class="actions"><a target="_blank" rel="noopener noreferrer" href="${view}">View</a><a target="_blank" rel="noopener noreferrer" href="${download}">${type==='doc'?'Download PDF':'Download'}</a></div></article>`)})}else if(m.topics){topics.forEach(t=>detail.insertAdjacentHTML('beforeend',`<article class="doc"><h3>ð ${t}</h3><p>Coming Soon</p></article>`))}else{detail.insertAdjacentHTML('beforeend','<article class="doc"><h3>Coming Soon</h3><p>This feature is planned for a future update.</p></article>')}if(m.f)detail.insertAdjacentHTML('beforeend',`<a class="folder" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/folders/${m.f}">ð Browse All Documents</a>`);window.scrollTo(0,0)}window.addEventListener('hashchange',render);render();
+function render(){const match=location.hash.match(/^#menu-([0-7])$/);if(!match){home.hidden=false;detail.hidden=true;return}const m=menus[Number(match[1])];home.hidden=true;detail.hidden=false;detail.style.setProperty('--c',m.c);detail.innerHTML=`<a class="back" href="#">â Back to Teacher Hub</a><div class="section"><div style="font-size:40px">${m.i}</div><h2>${m.n.toUpperCase()}</h2><small>Form 1 â¢ Academic Session 2027</small></div>`;if(m.docs){m.docs.forEach(([name,sub,id,type])=>{const view=type==='doc'?`https://docs.google.com/document/d/${id}/edit`:`https://drive.google.com/file/d/${id}/view`;const download=type==='doc'?`https://docs.google.com/document/d/${id}/export?format=pdf`:`https://drive.google.com/uc?export=download&id=${id}`;detail.insertAdjacentHTML('beforeend',`<article class="doc"><h3>ð ${name}</h3><p>${sub}</p><div class="actions"><a target="_blank" rel="noopener noreferrer" href="${view}">View</a><a target="_blank" rel="noopener noreferrer" href="${download}">${type==='doc'?'Download PDF':'Download'}</a></div></article>`)})}else if(m.topics){topics.forEach(t=>detail.insertAdjacentHTML('beforeend',`<article class="doc"><h3>ð ${t}</h3><p>Coming Soon</p></article>`))}else{detail.insertAdjacentHTML('beforeend','<article class="doc"><h3>Coming Soon</h3><p>This feature is planned for a future update.</p></article>')}if(m.f)detail.insertAdjacentHTML('beforeend',`<a class="folder" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/folders/${m.f}">ð Browse All Documents</a>`);window.scrollTo(0,0)}window.addEventListener('hashchange',render);render();const fixedIcons=[0x1F4DA,0x1F4C5,0x1F4D6,0x1F4CB,0x1F9EA,0x1F4BB,0x1F4CA,0x1F4C8];
+menus.forEach((m,i)=>{
+m.i=String.fromCodePoint(fixedIcons[i]);
+m.s=m.s.replace(/[^\x20-\x7E]+/g,' | ');
+});
+document.querySelectorAll('.tile').forEach((b,i)=>{
+b.querySelector('.orb').textContent=menus[i].i;
+b.querySelector('small').textContent=menus[i].s;
+});
+document.querySelector('header small').textContent='PLAN | TEACH | ASSESS | MONITOR';
+function cleanText(){
+detail.querySelectorAll('h3,.folder,.back,.section small').forEach(e=>{
+e.textContent=e.textContent.replace(/[^\x20-\x7E]+/g,'').trim();
+});
+}
+window.addEventListener('hashchange',cleanText);
+cleanText();
+document.querySelector('footer').innerHTML='One Batch. One Hub. Five Years of Progress.<br>2027-2031<br>Prepared by Tecer Rara | Chemistry Unit';
 </script></body></html>
