@@ -1,70 +1,244 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Synergy Chem Teacher Hub 2027</title>
+<title>Synergy Chem Teacher Hub</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f0f4f9;font-family:Arial,sans-serif;color:#18334e}
-header{background:linear-gradient(135deg,#102c48,#235d79);color:white;text-align:center;padding:38px 15px;border-radius:0 0 28px 28px}
-header h1{font-size:32px;letter-spacing:2px;margin:14px 0 6px}
-header h2{font-size:17px;margin:8px 0}
-header p{font-size:12px;letter-spacing:1.5px}
-main{max-width:900px;margin:auto;padding:22px 16px}
-h3{font-size:13px;letter-spacing:1.5px;margin:24px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.tile{font:inherit;color:inherit;border:1px solid #e2e8f0;background:white;border-radius:20px;padding:22px 8px;min-height:180px;box-shadow:0 4px 12px #1234560c;cursor:pointer;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.orb{display:flex;align-items:center;justify-content:center;width:76px;height:76px;margin:0 auto 14px;border-radius:50%;font-size:35px;background:radial-gradient(circle at 30% 20%,#ffffff88,transparent 48%),var(--c);box-shadow:inset 0 -7px 12px #0003,0 6px 12px #0002}
-.tile strong{display:block;font-size:13px;line-height:1.5}
-.tile small{display:block;font-size:11px;color:#65758b;margin-top:6px}
-footer{text-align:center;color:#65758b;font-size:12px;padding:24px;line-height:1.8}
-dialog{border:0;border-radius:18px;padding:24px;width:min(90%,400px);color:#18334e;box-shadow:0 12px 40px #0003}
-dialog::backdrop{background:#102c4888}
-dialog button{background:#18334e;color:white;border:0;padding:10px 20px;border-radius:8px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.performance{grid-template-columns:repeat(2,1fr)}}
+body{margin:0;background:#f0f4f9;color:#18334e;font:16px Arial,sans-serif}
+main{max-width:950px;margin:auto;padding:18px}
+header{text-align:center;background:linear-gradient(135deg,#102c48,#235d79);color:white;border-radius:24px;padding:28px 12px;box-shadow:0 8px 24px #102c4820}
+h1{font-size:32px;margin:12px 0 4px}
+h2{font-size:20px}
+p{line-height:1.5}
+small{opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
+.tile{font:inherit;color:inherit;background:white;border:1px solid #e1e7ef;border-radius:20px;min-height:180px;padding:15px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;cursor:pointer;box-shadow:0 4px 12px #18334e09}
+.tile strong{font-size:15px}
+.tile small{font-size:12px;color:#536579}
+.orb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:35px;background:radial-gradient(circle at 30% 20%,#ffffff88,transparent 50%),var(--c);box-shadow:inset 0 -7px 12px #0002,0 5px 10px #0002}
+.section{background:var(--c);color:white;border-radius:20px;text-align:center;padding:24px 12px;margin:16px 0}
+.section h2{margin:12px 0 6px}
+.doc{background:white;border:1px solid #e1e7ef;border-radius:16px;padding:18px;margin:12px 0}
+.doc h3{margin:0 0 6px;font-size:17px}
+.doc p{margin:0 0 14px;color:#536579;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions a,.folder,.back{font:inherit;font-size:14px;text-decoration:none;border:1px solid #cbd5e1;color:#18334e;background:white;border-radius:10px;padding:12px;cursor:pointer;text-align:center}
+.actions a{flex:1}
+.folder{display:block;margin:18px 0}
+.back{display:inline-block}
+footer{text-align:center;color:#536579;font-size:12px;padding:24px 0;line-height:1.8}
+button:focus-visible,a:focus-visible{outline:3px solid #287ccd;outline-offset:3px}
+@media(min-width:700px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.performance{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
+<main>
+<div id="home">
 <header>
-<div style="font-size:42px">⚗️</div>
-<p>MRSM JOHOR BAHRU</p>
+<div>⚗️ MRSM JOHOR BAHRU</div>
 <h1>SYNERGY CHEM</h1>
 <h2>FORM 1 TEACHER HUB 2027</h2>
-<p>PLAN • TEACH • ASSESS • MONITOR</p>
+<small>PLAN • TEACH • ASSESS • MONITOR</small>
 </header>
-<main>
-<h3>TEACHING &amp; LEARNING</h3>
 <div class="grid" id="resources"></div>
-<h3>ASSESSMENT &amp; PERFORMANCE</h3>
+<h2>Performance & Monitoring</h2>
 <div class="grid performance" id="performance"></div>
+</div>
+
+<div id="detail" hidden></div>
+
+<footer>
+One Batch. One Hub. Five Years of Progress.<br>
+2027–2031<br>
+Prepared by Tecer Rara | Chemistry Unit
+</footer>
 </main>
-<footer>One Batch. One Hub. Five Years of Progress.<br>2027–2031<br>Prepared by Tecer Rara | Chemistry Unit</footer>
-<dialog id="notice"><h2 id="menuTitle"></h2><p>This system is currently under development. Coming soon.</p><button onclick="document.getElementById('notice').close()">Close</button></dialog>
+
 <script>
 const menus=[
-['Curriculum & References','SOW • DK • Digital Textbook','📚','#8954c9','https://drive.google.com/drive/folders/1GuL48oA0jzlOQJ_rBkNs-PhPsaNJFI7g'],
-['Teaching Planner','Annual & Weekly Planning','📅','#287ccd','https://drive.google.com/drive/folders/1RM7inD5X2KEHrwOloH0HoddVx9RXnzGb'],
-['Synergy Chem Modules','Student & Teacher Edition','📖','#159b75','https://drive.google.com/drive/folders/15o2w_gsgj_oA7Ye6tbaW9_1Y9eF7h2fT'],
-['Assessment Bank','Topical Sets & Schemes','📋','#e59a26','https://drive.google.com/drive/folders/1Qj6zWWWE3ecDcG4X-lXsoQDWImwbQXBC'],
-['Laboratory Planner','Experiments & Booking','🧪','#575cc4','https://drive.google.com/drive/folders/12l59aOUpd_sLdJbQBDF8GmLoWP6S4ne4'],
-['Teaching Resources','Slides & Interactive Lessons','💻','#de7138','https://drive.google.com/drive/folders/1CzYRNGEGFI6V5OB0LSxPzMBhHaNX-F0U'],
-['Smart Chem Track','Coming Soon','📊','#ce4c76',''],
-['Performance Analytics','Coming Soon','📈','#1495a5','']
-];
-menus.forEach((m,i)=>{
-const b=document.createElement(m[4]?'a':'button');
-b.className='tile';
-b.innerHTML='<span class="orb" style="--c:'+m[3]+'">'+m[2]+'</span><strong>'+m[0]+'</strong><small>'+m[1]+'</small>';
-if(m[4]){
-b.href=m[4];
-b.target='_blank';
-b.rel='noopener noreferrer';
-}else{
-b.onclick=()=>{document.getElementById('menuTitle').textContent=m[0];document.getElementById('notice').showModal()};
+{
+n:'Curriculum & References',
+i:'📚',
+c:'#8954c9',
+s:'SOW • DK • Textbook',
+f:'1GuL48oA0jzlOQJ_rBkNs-PhPsaNJFI7g',
+docs:[
+['Scheme of Work','SOW 2027','1yLPRzje3wLbfraKD4x5YBQCh45uaY2fA','doc'],
+['Dokumen Kurikulum','DK 2027','1Yz7ymAcQenSNPfky1BpL4F9liUPkWIAk'],
+['Digital Textbook','Science Form 1 KP2027','1pxcpgtm2ZRA5D2y_1UlprO0WuIAxeepd']
+]
+},
+{
+n:'Teaching Planner',
+i:'📅',
+c:'#287ccd',
+s:'Annual Plan • Teaching Guide',
+f:'1RM7inD5X2KEHrwOloH0HoddVx9RXnzGb',
+docs:[
+['Annual Overview & Teaching and Learning Plan','Semester 1 & Semester 2','1RotwWobRnUJGvp-a6gjtUD2nD10v73kN'],
+['Teaching & Learning Guide','Semester 1 & Semester 2','1fFQmR5SnnALq37qb6HHQ-jElaRRuRcIv']
+]
+},
+{
+n:'Synergy Chem Modules',
+i:'📖',
+c:'#159b75',
+s:'Student • Teacher • Portfolio',
+f:'15o2w_gsgj_oA7Ye6tbaW9_1Y9eF7h2fT',
+docs:[
+['Student Edition','Learning Module','1ylPUQMy4toyLt0oMxXOSm_4jmJFAACA9'],
+['Teacher Edition','Answer Scheme','1YH9HyJrgVpLGB6bBb59PXWMG55HfJ_PZ'],
+['Practical & PBL Portfolio','Laboratory Reports & Project-Based Learning','1YP-zK7IrTPO-nlL-bbf40k0Uc5gT4A-H']
+]
+},
+{
+n:'Assessment Bank',
+i:'📋',
+c:'#e59a26',
+s:'Topical Sets • Answer Schemes',
+f:'1Qj6zWWWE3ecDcG4X-lXsoQDWImwbQXBC',
+topics:true
+},
+{
+n:'Laboratory Planner',
+i:'🧪',
+c:'#575cc4',
+s:'Laboratory Booking Schedule',
+f:'12l59aOUpd_sLdJbQBDF8GmLoWP6S4ne4',
+docs:[
+['Laboratory Booking Schedule','Experiment Schedule & Textbook References','17GT8pF0p4i0-PE-jzenfxOzOijCNyQkW']
+]
+},
+{
+n:'Teaching Resources',
+i:'💻',
+c:'#de7138',
+s:'Slides • Teaching Materials',
+f:'1CzYRNGEGFI6V5OB0LSxPzMBhHaNX-F0U',
+topics:true
+},
+{
+n:'SMART CHEM TRACK',
+i:'📊',
+c:'#ce4c76',
+s:'Coming Soon'
+},
+{
+n:'Performance Analytics',
+i:'📈',
+c:'#1495a5',
+s:'Coming Soon'
 }
-document.getElementById(i<6?'resources':'performance').appendChild(b);
+];
+
+const topics=[
+'Matter',
+'Air',
+'Water and Solution',
+'Earth’s Processes & Resources'
+];
+
+const home=document.getElementById('home');
+const detail=document.getElementById('detail');
+
+menus.forEach((m,i)=>{
+const b=document.createElement('button');
+b.className='tile';
+b.style.setProperty('--c',m.c);
+b.innerHTML=`
+<span class="orb">${m.i}</span>
+<strong>${m.n}</strong>
+<small>${m.s}</small>`;
+b.onclick=()=>location.hash='menu-'+i;
+document.getElementById(i<6?'resources':'performance').append(b);
 });
+
+function render(){
+const match=location.hash.match(/^#menu-([0-7])$/);
+
+if(!match){
+home.hidden=false;
+detail.hidden=true;
+return;
+}
+
+const m=menus[Number(match[1])];
+
+home.hidden=true;
+detail.hidden=false;
+detail.style.setProperty('--c',m.c);
+
+detail.innerHTML=`
+<a class="back" href="#">← Back to Teacher Hub</a>
+<div class="section">
+<div style="font-size:40px">${m.i}</div>
+<h2>${m.n.toUpperCase()}</h2>
+<small>Form 1 • Academic Session 2027</small>
+</div>`;
+
+if(m.docs){
+
+m.docs.forEach(([name,sub,id,type])=>{
+
+const view=type==='doc'
+?`https://docs.google.com/document/d/${id}/edit`
+:`https://drive.google.com/file/d/${id}/view`;
+
+const download=type==='doc'
+?`https://docs.google.com/document/d/${id}/export?format=pdf`
+:`https://drive.google.com/uc?export=download&id=${id}`;
+
+detail.insertAdjacentHTML('beforeend',`
+<article class="doc">
+<h3>📄 ${name}</h3>
+<p>${sub}</p>
+<div class="actions">
+<a target="_blank" rel="noopener noreferrer" href="${view}">👁 View</a>
+<a target="_blank" rel="noopener noreferrer" href="${download}">↓ ${type==='doc'?'Download PDF':'Download'}</a>
+</div>
+</article>`);
+
+});
+
+}else if(m.topics){
+
+topics.forEach(t=>
+detail.insertAdjacentHTML('beforeend',`
+<article class="doc">
+<h3>📁 ${t}</h3>
+<p>Coming Soon</p>
+</article>`));
+
+}else{
+
+detail.insertAdjacentHTML('beforeend',`
+<article class="doc">
+<h3>Coming Soon</h3>
+<p>This feature is planned for a future update.</p>
+</article>`);
+
+}
+
+if(m.f){
+detail.insertAdjacentHTML('beforeend',`
+<a class="folder" target="_blank" rel="noopener noreferrer"
+href="https://drive.google.com/drive/folders/${m.f}">
+📂 Browse All Documents
+</a>`);
+}
+
+window.scrollTo(0,0);
+}
+
+window.addEventListener('hashchange',render);
+render();
 </script>
 </body>
 </html>
