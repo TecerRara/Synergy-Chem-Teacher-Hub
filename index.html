@@ -29,5 +29,40 @@ e.textContent=e.textContent.replace(/[^\x20-\x7E]+/g,'').trim();
 }
 window.addEventListener('hashchange',cleanText);
 cleanText();
-document.querySelector('footer').innerHTML='One Batch. One Hub. Five Years of Progress.<br>2027-2031<br>Prepared by Tecer Rara | Chemistry Unit';
+document.querySelector('footer').innerHTML='One Batch. One Hub. Five Years of Progress.<br>2027-2031<br>Prepared by Tecer Rara | Chemistry Unit';menus[3].topics=false;
+menus[3].s='Examination Papers & Marking Schemes';
+menus[5].s='Slides & Teaching Materials';
+
+const topicFolders=[
+'1UPhhpFmuCPU_VmhG3iGG7h5Yjvyl1zRj',
+'1_L3CEL7cN9AWky8WMzq56DReZv5XQjJW',
+'1X9qBWLWMmX_nEjaPEsPxALPTqDoNzEvM',
+'1DzeV_lKpuybHBxITfgDbzdSH06FZZ-QP'
+];
+
+document.querySelectorAll('.tile').forEach((b,i)=>{
+b.querySelector('small').textContent=menus[i].s;
+});
+
+function updateResources(){
+const h=location.hash;
+if(h==='#menu-5'){
+detail.querySelectorAll('.doc').forEach((d,i)=>{
+if(!topicFolders[i])return;
+d.querySelector('h3').textContent=topics[i];
+d.querySelector('p').textContent='Teaching Materials';
+d.insertAdjacentHTML('beforeend',
+'<div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/folders/'+topicFolders[i]+'">Open Folder</a></div>');
+});
+}
+if(h==='#menu-3'){
+const d=detail.querySelector('.doc');
+if(d)d.innerHTML='<h3>Examination Papers</h3><p>Question Papers & Marking Schemes</p>';
+const f=detail.querySelector('.folder');
+if(f)f.textContent='Open Assessment Bank';
+}
+}
+window.addEventListener('hashchange',updateResources);
+render();
+updateResources();
 </script></body></html>
